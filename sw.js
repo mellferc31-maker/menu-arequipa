@@ -1,6 +1,6 @@
 // Guarda la app en el teléfono para que abra rápido y sin internet.
 // Cuando cambies algún archivo, sube el número de versión.
-const VERSION = "menu-mell-v11";
+const VERSION = "menu-mell-v12";
 const ARCHIVOS = [
   "./",
   "index.html",
@@ -30,7 +30,9 @@ const ARCHIVOS = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS)));
+  // "reload": siempre descarga la versión nueva, no una copia vieja del navegador
+  e.waitUntil(caches.open(VERSION).then((c) =>
+    c.addAll(ARCHIVOS.map((u) => new Request(u, { cache: "reload" })))));
   self.skipWaiting();
 });
 
