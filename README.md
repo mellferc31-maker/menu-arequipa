@@ -2,7 +2,7 @@
 
 App para el celular (PWA) que arma el letrero del menú del día del Restaurante Mell y lo envía por WhatsApp.
 
-## Cómo se usa (para mamá)
+## Cómo se usa 
 
 1. Abrir **Menú Mell** desde la pantalla de inicio.
 2. Tocar **Decir la entrada** (micrófono) y decir el plato: "caldo de pollo".
