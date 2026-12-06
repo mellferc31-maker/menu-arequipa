@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#E7782B">
+  <meta name="application-name" content="Menú">
   <title>Menú</title>
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
@@ -82,7 +83,7 @@
   </main>
 
   <!-- PANTALLA 3: ver y enviar un letrero -->
-  <main id="pantalla-letrero" class="pantalla oculto">
+  <main id="pantalla-letrero" class="pantalla pantalla--letrero oculto">
     <header class="cabecera cabecera--chica">
       <button class="boton-volver" id="volver" type="button" aria-label="Volver"><svg class="icono"><use href="#i-atras"/></svg>Volver</button>
       <h1 class="cabecera__titulo" id="titulo-letrero">Así queda</h1>
@@ -90,13 +91,15 @@
     <div class="vista-previa">
       <img id="imagen-letrero" alt="Letrero del menú">
     </div>
-    <div class="acciones-galeria oculto" id="acciones-galeria">
-      <button class="boton-secundario" id="usar-de-nuevo" type="button"><svg class="icono"><use href="#i-editar"/></svg>Editar</button>
-      <button class="boton-secundario boton-secundario--peligro" id="borrar-letrero" type="button" aria-label="Borrar"><svg class="icono"><use href="#i-borrar"/></svg><span id="borrar-texto">Borrar</span></button>
-    </div>
-    <div class="pie-fijo pie-fijo--doble">
+    <div class="acciones">
+      <div class="acciones__fila">
+        <div class="acciones-galeria oculto" id="acciones-galeria">
+          <button class="boton-secundario boton-chico" id="usar-de-nuevo" type="button"><svg class="icono"><use href="#i-editar"/></svg>Editar</button>
+          <button class="boton-secundario boton-chico boton-secundario--peligro" id="borrar-letrero" type="button" aria-label="Borrar"><svg class="icono"><use href="#i-borrar"/></svg><span id="borrar-texto">Borrar</span></button>
+        </div>
+        <a class="boton-secundario boton-chico" id="descargar" download="menu.jpg"><svg class="icono"><use href="#i-guardar"/></svg>Guardar</a>
+      </div>
       <button class="boton-grande boton-grande--whatsapp" id="enviar" type="button"><svg class="icono"><use href="#i-enviar"/></svg>Enviar por WhatsApp</button>
-      <a class="boton-secundario" id="descargar" download="menu.jpg"><svg class="icono"><use href="#i-guardar"/></svg>Guardar en el celular</a>
     </div>
   </main>
 
