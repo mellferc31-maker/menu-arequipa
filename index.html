@@ -26,6 +26,8 @@
     <symbol id="i-borrar" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></symbol>
     <symbol id="i-guardar" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></symbol>
     <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-compartir" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></symbol>
+    <symbol id="i-ok" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
     <symbol id="i-ver" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   </svg>
 
@@ -97,9 +99,10 @@
           <button class="boton-secundario boton-chico" id="usar-de-nuevo" type="button"><svg class="icono"><use href="#i-editar"/></svg>Editar</button>
           <button class="boton-secundario boton-chico boton-secundario--peligro" id="borrar-letrero" type="button" aria-label="Borrar"><svg class="icono"><use href="#i-borrar"/></svg><span id="borrar-texto">Borrar</span></button>
         </div>
-        <a class="boton-secundario boton-chico" id="descargar" download="menu.jpg"><svg class="icono"><use href="#i-guardar"/></svg>Guardar</a>
+        <button class="boton-secundario boton-chico" id="compartir" type="button"><svg class="icono"><use href="#i-compartir"/></svg>Compartir</button>
       </div>
-      <button class="boton-grande boton-grande--whatsapp" id="enviar" type="button"><svg class="icono"><use href="#i-enviar"/></svg>Enviar por WhatsApp</button>
+      <button class="boton-grande boton-grande--whatsapp" id="enviar-clientes" type="button"><svg class="icono"><use href="#i-enviar"/></svg>Enviar a Clientes</button>
+      <a class="oculto" id="descargar" download="menu.jpg">Guardar</a>
     </div>
   </main>
 
@@ -123,6 +126,22 @@
         <button class="boton-grande" type="submit">Listo</button>
       </div>
     </form>
+  </div>
+
+  <!-- Ventana: cómo enviar a la lista Clientes -->
+  <div class="escuchando oculto" id="ayuda-clientes" role="dialog">
+    <div class="escuchando__caja">
+      <div class="ayuda__ok" aria-hidden="true"><svg class="icono"><use href="#i-ok"/></svg></div>
+      <p class="escuchando__titulo">Letrero guardado</p>
+      <ol class="ayuda__pasos">
+        <li>En WhatsApp abre <b>Clientes</b></li>
+        <li>Toca el clip y luego <b>Galería</b></li>
+        <li>Elige el letrero y toca <b>enviar</b></li>
+      </ol>
+      <label class="ayuda__recordar"><input type="checkbox" id="ayuda-no-mostrar"> Ya sé, no mostrar otra vez</label>
+      <button class="boton-grande boton-grande--whatsapp" id="abrir-whatsapp" type="button">Abrir WhatsApp</button>
+      <button class="boton-texto" id="ayuda-cerrar" type="button">Cerrar</button>
+    </div>
   </div>
 
   <p class="aviso oculto" id="aviso"></p>
