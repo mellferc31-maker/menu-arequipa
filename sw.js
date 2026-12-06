@@ -1,6 +1,6 @@
 // Guarda la app en el teléfono para que abra rápido y sin internet.
 // Cuando cambies algún archivo, sube el número de versión.
-const VERSION = "menu-mell-v8";
+const VERSION = "menu-mell-v10";
 const ARCHIVOS = [
   "./",
   "index.html",
@@ -42,16 +42,21 @@ self.addEventListener("activate", (e) => {
   self.clients.claim();
 });
 
-// Primero intenta internet (para recibir cambios); si no hay, usa lo guardado
+// La app se abre desde lo guardado en el celular (funciona aunque la página
+// no responda). Solo se reemplaza cuando sube la VERSION de arriba.
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
   e.respondWith(
-    fetch(e.request)
-      .then((resp) => {
-        const copia = resp.clone();
-        caches.open(VERSION).then((c) => c.put(e.request, copia));
+    caches.match(e.request, { ignoreSearch: true }).then((guardado) => {
+      if (guardado) return guardado;
+      return fetch(e.request).then((resp) => {
+        // Solo se guardan respuestas correctas (no páginas de error)
+        if (resp.ok && new URL(e.request.url).origin === location.origin) {
+          const copia = resp.clone();
+          caches.open(VERSION).then((c) => c.put(e.request, copia));
+        }
         return resp;
-      })
-      .catch(() => caches.match(e.request))
+      });
+    })
   );
 });
