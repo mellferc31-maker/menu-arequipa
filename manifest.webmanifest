@@ -1,0 +1,16 @@
+{
+  "name": "Menú Mell",
+  "short_name": "Menú Mell",
+  "description": "Letreros del menú del día del Restaurante Mell",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF8F2",
+  "theme_color": "#E7782B",
+  "lang": "es-PE",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
