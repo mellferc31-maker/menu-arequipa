@@ -269,7 +269,8 @@ async function guardarSinRepetir(registro) {
   }
 }
 
-async function enviar() {
+// Botón "Compartir": abre la ventana de compartir (estado, un contacto, un grupo)
+async function compartir() {
   if (!archivoLetrero) return;
   const datos = { files: [archivoLetrero] };
   if (navigator.canShare && navigator.canShare(datos)) {
@@ -281,8 +282,33 @@ async function enviar() {
     }
   } else {
     $("descargar").click();
-    sumarAlHistorial();
-    avisar("Imagen guardada. Ábrela en WhatsApp para enviarla.");
+    avisar("Imagen guardada en el celular.");
+  }
+}
+
+// Botón "Enviar a Clientes": guarda el letrero y abre WhatsApp.
+// (WhatsApp no deja que otras apps envíen directo a una lista de difusión.)
+function abrirWhatsApp() {
+  const esAndroid = /android/i.test(navigator.userAgent);
+  if (esAndroid) {
+    window.location.href = "intent:#Intent;action=android.intent.action.MAIN;" +
+      "category=android.intent.category.LAUNCHER;package=com.whatsapp;" +
+      "S.browser_fallback_url=" + encodeURIComponent("https://wa.me/") + ";end";
+  } else {
+    window.location.href = "https://wa.me/";
+  }
+}
+
+function enviarAClientes() {
+  if (!archivoLetrero) return;
+  $("descargar").click();
+  sumarAlHistorial();
+  if (leer("ayudaClientesVista", false)) {
+    avisar("Letrero guardado. Abriendo WhatsApp…");
+    setTimeout(abrirWhatsApp, 700);
+  } else {
+    $("ayuda-no-mostrar").checked = false;
+    $("ayuda-clientes").classList.remove("oculto");
   }
 }
 
@@ -372,7 +398,6 @@ async function pintarGaleria() {
     pintarGaleria();
     return;
   }
-  // Si el día marcado se quedó sin menús, se vuelve a elegir
   // Al abrir, se marca el día de hoy
   const hoyDia = (new Date().getDay() + 6) % 7;
   if (diaElegido === null) diaElegido = hoyDia;
@@ -458,7 +483,17 @@ $("volver").addEventListener("click", () => {
   if (pantallaAnterior === "galeria") pintarGaleria();
   mostrarPantalla(pantallaAnterior);
 });
-$("enviar").addEventListener("click", enviar);
+$("compartir").addEventListener("click", compartir);
+$("enviar-clientes").addEventListener("click", enviarAClientes);
+$("abrir-whatsapp").addEventListener("click", () => {
+  if ($("ayuda-no-mostrar").checked) guardar("ayudaClientesVista", true);
+  $("ayuda-clientes").classList.add("oculto");
+  abrirWhatsApp();
+});
+$("ayuda-cerrar").addEventListener("click", () => {
+  if ($("ayuda-no-mostrar").checked) guardar("ayudaClientesVista", true);
+  $("ayuda-clientes").classList.add("oculto");
+});
 $("pestana-menu").addEventListener("click", () => mostrarPantalla("menu"));
 $("pestana-galeria").addEventListener("click", () => {
   seccionAbierta = null;
