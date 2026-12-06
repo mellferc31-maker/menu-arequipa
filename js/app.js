@@ -286,8 +286,7 @@ async function compartir() {
   }
 }
 
-// Botón "Enviar a Clientes": guarda el letrero y abre WhatsApp.
-// (WhatsApp no deja que otras apps envíen directo a una lista de difusión.)
+// Abre WhatsApp (no se usa por ahora)
 function abrirWhatsApp() {
   const esAndroid = /android/i.test(navigator.userAgent);
   if (esAndroid) {
@@ -299,17 +298,12 @@ function abrirWhatsApp() {
   }
 }
 
+// Botón verde "Guardar foto": guarda el letrero en el celular
 function enviarAClientes() {
   if (!archivoLetrero) return;
   $("descargar").click();
   sumarAlHistorial();
-  if (leer("ayudaClientesVista", false)) {
-    avisar("Letrero guardado. Abriendo WhatsApp…");
-    setTimeout(abrirWhatsApp, 700);
-  } else {
-    $("ayuda-no-mostrar").checked = false;
-    $("ayuda-clientes").classList.remove("oculto");
-  }
+  avisar("Foto guardada en el celular.");
 }
 
 // ---------- Galería ----------
