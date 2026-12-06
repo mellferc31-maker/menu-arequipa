@@ -1,6 +1,6 @@
 // Guarda la app en el teléfono para que abra rápido y sin internet.
 // Cuando cambies algún archivo, sube el número de versión.
-const VERSION = "menu-mell-v12";
+const VERSION = "menu-mell-v13";
 const ARCHIVOS = [
   "./",
   "index.html",
